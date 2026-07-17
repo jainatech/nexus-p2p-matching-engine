@@ -1,0 +1,40 @@
+version: '3.8'
+
+services:
+  grape1:
+    image: node:20-alpine
+    container_name: grape1
+    command: sh -c "npm install -g grenache-grape && grape --dp 20001 --aph 30001 --bn 'grape2:20002'"
+    ports:
+      - "30001:30001"
+      - "20001:20001"
+
+  grape2:
+    image: node:20-alpine
+    container_name: grape2
+    command: sh -c "npm install -g grenache-grape && grape --dp 20002 --aph 40001 --bn 'grape1:20001'"
+    ports:
+      - "40001:40001"
+      - "20002:20002"
+
+  peer-a:
+    build: .
+    container_name: peer-a
+    command: ["1337", "http://grape1:30001"]
+    ports:
+      - "1337:1337"
+    depends_on:
+      - grape1
+    stdin_open: true
+    tty: true
+
+  peer-b:
+    build: .
+    container_name: peer-b
+    command: ["1338", "http://grape2:40001"]
+    ports:
+      - "1338:1338"
+    depends_on:
+      - grape2
+    stdin_open: true
+    tty: true

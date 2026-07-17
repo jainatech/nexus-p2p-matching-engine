@@ -1,0 +1,33 @@
+{
+  "name": "p2p-orderbook-visualizer",
+  "version": "1.0.0",
+  "description": "Hardened P2P matching engine with real-time network topology visualizer dashboard",
+  "main": "src/backend/peer.ts",
+  "scripts": {
+    "dev:all": "node scripts/start-all.js",
+    "visualizer": "ts-node src/backend/visualizer_server.ts",
+    "visualizer:mock": "ts-node src/backend/visualizer_server.ts --mock",
+    "peer": "ts-node src/backend/peer.ts",
+    "dev": "vite",
+    "build": "tsc && vite build",
+    "preview": "vite preview"
+  },
+  "dependencies": {
+    "d3": "^7.9.0",
+    "decimal.js": "^10.6.0",
+    "lucide-react": "^0.400.0",
+    "react": "^18.3.1",
+    "react-dom": "^18.3.1",
+    "ws": "^8.18.0"
+  },
+  "devDependencies": {
+    "@types/d3": "*",
+    "@types/react": "^18.3.3",
+    "@types/react-dom": "^18.3.0",
+    "@types/ws": "^8.5.10",
+    "@vitejs/plugin-react": "^4.3.1",
+    "ts-node": "^10.9.2",
+    "typescript": "^5.5.3",
+    "vite": "^5.3.3"
+  }
+}
